@@ -1,0 +1,15 @@
+test_env:
+  name: "测试环境"
+  base_url: "https://httpbin.org"
+  api_timeout: 30
+  database:
+    host: "test-db.example.com"
+    port: 3306
+
+dev_env:
+  name: "开发环境"
+  base_url: "https://httpbin.org"
+  api_timeout: 60
+  database:
+    host: "dev-db.example.com"
+    port: 3306

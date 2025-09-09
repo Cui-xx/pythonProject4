@@ -1,0 +1,39 @@
+get_test_cases:
+  - name: "基本GET请求测试"
+    method: "GET"
+    endpoint: "/get"
+    expected_status: 200
+    validations:
+      - field: "url"
+        expected_value: "https://httpbin.org/get"
+
+  - name: "带参数的GET请求"
+    method: "GET"
+    endpoint: "/get?param1=value1&param2=value2"
+    expected_status: 200
+    validations:
+      - field: "args.param1"
+        expected_value: "value1"
+
+post_test_cases:
+  - name: "基本POST请求测试"
+    method: "POST"
+    endpoint: "/post"
+    request_data:
+      name: "test_user"
+      email: "test@example.com"
+    expected_status: 200
+    validations:
+      - field: "json.name"
+        expected_value: "test_user"
+
+status_code_test_cases:
+  - name: "200状态码测试"
+    method: "GET"
+    endpoint: "/status/200"
+    expected_status: 200
+
+  - name: "404状态码测试"
+    method: "GET"
+    endpoint: "/status/404"
+    expected_status: 404
